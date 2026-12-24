@@ -278,9 +278,59 @@
           </div>
         </div>
       </div>
+
+      <!-- KC Metro Drop-Off Matcher (Wave 3B) -->
+      <div class="dropoff-matcher-band" id="kc-dropoff-matcher">
+        <div class="container">
+          <div class="matcher-header">
+            <div>
+              <span class="badge" style="background:#E6F4EC;color:#14532D;border:1px solid #B7DEC5;margin-bottom:6px;">MO &amp; KS 6-County Quick Matcher • Illustrative MARC Data</span>
+              <h2>KC Metro Drop-Off Matcher</h2>
+              <p>Filter Missouri &amp; Kansas recycling, HHW, and circular reuse drop-off centers by county, material category, and today’s availability — then open driving &amp; hours details.</p>
+            </div>
+            <span class="badge" id="matcher-count-badge" style="background:#16697A;color:#FFFFFF;">Showing 12 Drop-Off Sites</span>
+          </div>
+
+          <div class="matcher-controls" role="search" aria-label="KC Metro Drop-Off Matcher controls">
+            <div class="matcher-county-pills" id="matcher-county-pills" role="group" aria-label="Filter by KC Metro County">
+              <button type="button" class="matcher-pill active" data-m-county="all">All 6 Counties</button>
+              <button type="button" class="matcher-pill" data-m-county="Jackson, MO">Jackson, MO</button>
+              <button type="button" class="matcher-pill" data-m-county="Johnson, KS">Johnson, KS</button>
+              <button type="button" class="matcher-pill" data-m-county="Clay, MO">Clay, MO</button>
+              <button type="button" class="matcher-pill" data-m-county="Platte, MO">Platte, MO</button>
+              <button type="button" class="matcher-pill" data-m-county="Wyandotte, KS">Wyandotte, KS</button>
+              <button type="button" class="matcher-pill" data-m-county="Cass, MO">Cass, MO</button>
+            </div>
+
+            <div class="matcher-secondary-row">
+              <div class="matcher-select-wrap">
+                <label for="matcher-category-select">Material Category</label>
+                <select id="matcher-category-select" class="field-select">
+                  <option value="all">All Material Categories</option>
+                  <option value="Electronics">Electronics &amp; E-Waste</option>
+                  <option value="Appliances">Appliances &amp; Scrap Metal</option>
+                  <option value="Household Hazardous Waste">Household Hazardous Waste (HHW)</option>
+                  <option value="Tools & Hardware">Tools, Hardware &amp; Building</option>
+                  <option value="Textiles & Clothing">Textiles, Clothing &amp; Reuse</option>
+                  <option value="Glass & Paper">Glass, Cardboard &amp; Plastics</option>
+                </select>
+              </div>
+              <label class="matcher-toggle">
+                <input type="checkbox" id="matcher-open-today">
+                <span>Open Today</span>
+              </label>
+              <label class="matcher-toggle">
+                <input type="checkbox" id="matcher-free-only">
+                <span>Free Drop-Off Only</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="matcher-results-grid" class="matcher-grid"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== VIEW 2: EXPANDED MATERIAL SEARCH ==================== -->
     <section id="view-search" class="view-section" aria-label="Material and Resource Search">
       <div class="explorer-header">
         <div class="container">
@@ -733,6 +783,25 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <!-- KC Metro Drop-Off Driving & Hours Detail Drawer -->
+  <div id="dropoff-drawer-backdrop" class="dropoff-backdrop" role="dialog" aria-modal="true" aria-labelledby="dropoff-drawer-title" hidden>
+    <div class="dropoff-drawer">
+      <div class="dropoff-drawer__head">
+        <div>
+          <span class="badge" id="dropoff-drawer-county" style="background:#E5F3F6;color:#114B57;">Jackson, MO</span>
+          <h2 id="dropoff-drawer-title">Drop-Off Location Details</h2>
+          <p id="dropoff-drawer-addr" class="dropoff-drawer__addr"></p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="close-dropoff-drawer" aria-label="Close drop-off details">Close ✕</button>
+      </div>
+      <div id="dropoff-drawer-body" class="dropoff-drawer__body"></div>
+      <div class="dropoff-drawer__foot">
+        <span id="dropoff-copy-status" class="dropoff-copy-status" aria-live="polite"></span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-dropoff">Copy Directions &amp; Hours</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

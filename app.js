@@ -926,4 +926,323 @@
   }
 
   init();
+
+  // === Wave 3B Polish: KC Metro Drop-Off Matcher + Driving/Hours Drawer + WCAG 2.1 AA Toolbar ===
+  const KC_DROPOFF_SITES = [
+    {
+      id: "kc-jackson-hhw",
+      name: "KCMO Household Hazardous Waste Facility — Deramus Ave",
+      county: "Jackson, MO",
+      address: "4707 Deramus Ave, Kansas City, MO 64120",
+      categories: ["Household Hazardous Waste", "Electronics"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Fri 9:00 AM–6:00 PM · Sat 9:00 AM–4:00 PM (Open Today)",
+      driving: "Just north of I-435 & Front St exit (Exit 57); follow Deramus Ave east past the industrial corridor. Drive-through unloading lane.",
+      residency: "Free for Kansas City, MO residents & participating MARC HHW communities (bring photo ID).",
+      items: ["Latex & oil-based paints", "Motor oil & antifreeze", "Household batteries & CFL bulbs", "Lawn & garden chemicals"],
+      phone: "(816) 513-8400"
+    },
+    {
+      id: "kc-jackson-ripple",
+      name: "Ripple Glass & Bridging The Gap Recycling Center — Red Bridge",
+      county: "Jackson, MO",
+      address: "5200 E. Red Bridge Rd, Kansas City, MO 64137",
+      categories: ["Glass & Paper", "Electronics", "Textiles & Clothing"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Sat 9:00 AM–5:00 PM (Open Today)",
+      driving: "Off I-435 & Holmes/Red Bridge Rd; clearly signed purple Ripple Glass bins and staffed drive-up bay.",
+      residency: "Open to all Kansas City metro residents (MO & KS) at no charge.",
+      items: ["Glass bottles & jars (all colors)", "Corrugated cardboard & paper", "Clean textiles & shoes", "Small consumer electronics"],
+      phone: "(816) 561-1087"
+    },
+    {
+      id: "kc-johnson-hhw",
+      name: "Johnson County Household Hazardous Waste & Reuse Center",
+      county: "Johnson, KS",
+      address: "5901 Lamar Ave, Mission, KS 66202",
+      categories: ["Household Hazardous Waste", "Appliances"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Mon–Thu 8:00 AM–4:00 PM · Sat 8:00 AM–2:00 PM (Open Today)",
+      driving: "2 blocks south of Shawnee Mission Pkwy & Lamar Ave (minutes from I-35). Appointment recommended for large loads.",
+      residency: "Free for Johnson County, KS residents; free Swap Shop shelf open to all visitors.",
+      items: ["Paint, stains & solvents", "Aerosols & propane cylinders", "Mercury thermometers", "Small appliances & cords"],
+      phone: "(913) 715-6907"
+    },
+    {
+      id: "kc-johnson-restore",
+      name: "Habitat ReStore — Overland Park & Olathe Drop-Off",
+      county: "Johnson, KS",
+      address: "11200 W. 87th St Pkwy, Overland Park, KS 66214",
+      categories: ["Tools & Hardware", "Appliances"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Tue–Sat 9:00 AM–5:30 PM (Open Today)",
+      driving: "East of I-35 on 87th St Pkwy; dedicated rear donation dock with staff assistance.",
+      residency: "Open to all MO & KS metro donors; tax receipts provided on site.",
+      items: ["Working major & small appliances", "Hand & power tools", "Cabinets, doors & lumber", "Lighting fixtures"],
+      phone: "(913) 648-6001"
+    },
+    {
+      id: "kc-clay-liberty",
+      name: "Clay County Northland Recycling & E-Waste Drop-Off — Liberty",
+      county: "Clay, MO",
+      address: "1000 S. Commercial St, Liberty, MO 64068",
+      categories: ["Electronics", "Glass & Paper", "Appliances"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Sat 8:30 AM–4:30 PM (Open Today)",
+      driving: "Just off MO-291 & I-35 Exit 16 in Liberty; level paved lot for easy trunk unloading.",
+      residency: "Free drop-off for Clay County & Northland residents (small CRT TV fee may apply).",
+      items: ["Laptops, desktops & printers", "Cardboard, mixed paper & glass", "Scrap metal & microwave ovens", "Power cords & chargers"],
+      phone: "(816) 439-4500"
+    },
+    {
+      id: "kc-clay-gladstone",
+      name: "Northland Tool Share & Textile Drop-Off Hub — Gladstone",
+      county: "Clay, MO",
+      address: "6901 N. Oak Trafficway, Gladstone, MO 64118",
+      categories: ["Tools & Hardware", "Textiles & Clothing"],
+      openToday: false,
+      freeDropoff: true,
+      hours: "Thu–Sat 10:00 AM–6:00 PM (Closed Today)",
+      driving: "Located on N. Oak Trafficway just north of MO-152; free surface parking in front.",
+      residency: "Open to all KC metro residents; free donation drop-off.",
+      items: ["Garden tools & mowers", "Clean clothing & linens", "Craft & sewing supplies", "Bikes & sports gear"],
+      phone: "(816) 555-0194"
+    },
+    {
+      id: "kc-platte-parkville",
+      name: "Platte County Community Recycling & Yard Drop-Off — Parkville",
+      county: "Platte, MO",
+      address: "8800 NW 63rd St, Parkville, MO 64152",
+      categories: ["Glass & Paper", "Electronics", "Tools & Hardware"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Daily 8:00 AM–6:00 PM (Self-Serve Open Today)",
+      driving: "Near I-435 & MO-45 corridor; well-marked color-coded bays for glass, paper, and metal.",
+      residency: "Free for Platte County & Northland residents.",
+      items: ["Glass bottles & aluminum cans", "Cardboard & office paper", "Clean scrap metal", "Small corded electronics"],
+      phone: "(816) 858-3419"
+    },
+    {
+      id: "kc-wyandotte-kck",
+      name: "Unified Government Recycling & HHW Center — Kansas City, KS",
+      county: "Wyandotte, KS",
+      address: "2443 S. 88th St, Kansas City, KS 66111",
+      categories: ["Household Hazardous Waste", "Glass & Paper", "Electronics"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Sat 8:00 AM–4:00 PM (Open Today)",
+      driving: "South of I-70 & 88th St; drive-through municipal bays with bilingual EN/ES staff signage.",
+      residency: "Free for Wyandotte County / KCK residents with proof of address.",
+      items: ["Household paints & cleaners", "Auto batteries & motor oil", "Cardboard, glass & plastics #1–#2", "Computers & cell phones"],
+      phone: "(913) 573-5311"
+    },
+    {
+      id: "kc-wyandotte-reuse",
+      name: "Strawberry Hill Creative Reuse & Textile Exchange",
+      county: "Wyandotte, KS",
+      address: "518 N. 6th St, Kansas City, KS 66101",
+      categories: ["Textiles & Clothing", "Tools & Hardware"],
+      openToday: false,
+      freeDropoff: false,
+      hours: "Fri–Sun 11:00 AM–5:00 PM ($5 bulky-load sorting fee; small bags free)",
+      driving: "Minutes from I-70 & Central Ave exit in Strawberry Hill; street parking on N. 6th St.",
+      residency: "Open to all MO & KS metro residents.",
+      items: ["Fabric bolts & yarn", "Clean coats & shoes", "Art frames & classroom supplies", "Small hand tools"],
+      phone: "(913) 555-0182"
+    },
+    {
+      id: "kc-cass-harrisonville",
+      name: "Cass County Recycling & Appliance Drop-Off — Harrisonville",
+      county: "Cass, MO",
+      address: "2200 N. Commercial St, Harrisonville, MO 64701",
+      categories: ["Appliances", "Glass & Paper", "Electronics"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Sat 8:30 AM–4:30 PM (Open Today)",
+      driving: "Just off I-49 / US-71 at Commercial St exit; wide turnaround for pickup trucks & trailers.",
+      residency: "Free for Cass County residents (small fee for refrigerant-containing AC units).",
+      items: ["Washers, dryers & stoves", "Cardboard & mixed paper", "Glass & tin cans", "Computers & small electronics"],
+      phone: "(816) 380-8100"
+    },
+    {
+      id: "kc-cass-belton",
+      name: "Belton Regional HHW & Paint Collection Event Site",
+      county: "Cass, MO",
+      address: "700 Seabee Rd, Belton, MO 64012",
+      categories: ["Household Hazardous Waste", "Textiles & Clothing"],
+      openToday: false,
+      freeDropoff: true,
+      hours: "1st & 3rd Saturday, 8:00 AM–12:00 PM (Seasonal MARC Mobile Site)",
+      driving: "Off I-49 & MO-58 in Belton; follow yellow MARC HHW directional signs.",
+      residency: "Free for residents of participating MARC SWMD communities.",
+      items: ["Paints, stains & thinners", "Pesticides & pool chemicals", "Clean bundled textiles", "Rechargeable batteries"],
+      phone: "(816) 701-8226"
+    },
+    {
+      id: "kc-jackson-scraps",
+      name: "ScrapsKC & Urban Reuse Drop-Off — Crossroads",
+      county: "Jackson, MO",
+      address: "3269 Roanoke Rd, Kansas City, MO 64111",
+      categories: ["Textiles & Clothing", "Tools & Hardware"],
+      openToday: true,
+      freeDropoff: true,
+      hours: "Wed–Sat 10:00 AM–5:00 PM (Open Today)",
+      driving: "Just west of Southwest Trafficway & 31st St; marked donation door on Roanoke Rd.",
+      residency: "Open to all MO & KS metro residents.",
+      items: ["Art, craft & office supplies", "Fabric, buttons & yarn", "Clean hardware & fasteners", "Teacher & maker materials"],
+      phone: "(816) 522-4323"
+    }
+  ];
+
+  let matcherCounty = "all";
+  let activeDropoffSite = null;
+
+  function renderDropoffMatcher() {
+    const grid = document.getElementById("matcher-results-grid");
+    if (!grid) return;
+    const cat = document.getElementById("matcher-category-select").value;
+    const openToday = document.getElementById("matcher-open-today").checked;
+    const freeOnly = document.getElementById("matcher-free-only").checked;
+
+    const filtered = KC_DROPOFF_SITES.filter((s) => {
+      if (matcherCounty !== "all" && s.county !== matcherCounty) return false;
+      if (cat !== "all" && !s.categories.includes(cat)) return false;
+      if (openToday && !s.openToday) return false;
+      if (freeOnly && !s.freeDropoff) return false;
+      return true;
+    });
+
+    const badge = document.getElementById("matcher-count-badge");
+    if (badge) badge.textContent = `Showing ${filtered.length} of ${KC_DROPOFF_SITES.length} Drop-Off Sites`;
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="matcher-card"><h3>No drop-off sites match those exact filters</h3><p class="matcher-card__meta">Try unchecking "Open Today" or selecting "All 6 Counties" to see nearby MARC regional drop-off centers.</p></div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((s) => `
+      <article class="matcher-card">
+        <div class="matcher-card__badges">
+          <span class="badge" style="background:#E5F3F6;color:#114B57;">${s.county}</span>
+          <span class="badge" style="background:${s.freeDropoff ? "#E6F4EC" : "#FDF3DF"};color:${s.freeDropoff ? "#14532D" : "#7C4D00"};">${s.freeDropoff ? "Free Drop-Off" : "Low-Fee Site"}</span>
+          ${s.openToday ? '<span class="badge" style="background:#DCFCE7;color:#166534;">Open Today</span>' : ""}
+        </div>
+        <h3>${s.name}</h3>
+        <p class="matcher-card__meta">${s.address}</p>
+        <p class="matcher-card__hours">${s.hours}</p>
+        <div class="matcher-card__foot">
+          <button type="button" class="btn btn-outline btn-sm" data-open-dropoff="${s.id}">Driving &amp; Hours Details →</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function openDropoffDrawer(siteId) {
+    const s = KC_DROPOFF_SITES.find((x) => x.id === siteId);
+    if (!s) return;
+    activeDropoffSite = s;
+    document.getElementById("dropoff-drawer-county").textContent = `${s.county} · ${s.freeDropoff ? "Free Drop-Off" : "Low-Fee Site"}`;
+    document.getElementById("dropoff-drawer-title").textContent = s.name;
+    document.getElementById("dropoff-drawer-addr").textContent = `${s.address} · ${s.phone}`;
+    document.getElementById("dropoff-copy-status").textContent = "";
+    document.getElementById("dropoff-drawer-body").innerHTML = `
+      <div class="dropoff-box">
+        <h3>Hours &amp; Today’s Availability</h3>
+        <p><strong>${s.hours}</strong></p>
+      </div>
+      <div class="dropoff-box">
+        <h3>Driving Directions &amp; Unloading Access</h3>
+        <p>${s.driving}</p>
+      </div>
+      <div class="dropoff-box">
+        <h3>MO / KS Residency &amp; Fee Policy</h3>
+        <p>${s.residency} <em>(Illustrative MARC RecycleSpot record)</em></p>
+      </div>
+      <div class="dropoff-box">
+        <h3>Accepted Materials</h3>
+        <ul>${s.items.map((it) => "<li>" + it + "</li>").join("")}</ul>
+      </div>
+    `;
+    document.getElementById("dropoff-drawer-backdrop").hidden = false;
+  }
+
+  function closeDropoffDrawer() {
+    const bd = document.getElementById("dropoff-drawer-backdrop");
+    if (bd) bd.hidden = true;
+  }
+
+  document.getElementById("matcher-county-pills")?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".matcher-pill");
+    if (!btn) return;
+    matcherCounty = btn.getAttribute("data-m-county");
+    document.querySelectorAll(".matcher-pill").forEach((b) => b.classList.toggle("active", b === btn));
+    renderDropoffMatcher();
+  });
+  ["matcher-category-select", "matcher-open-today", "matcher-free-only"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", renderDropoffMatcher);
+  });
+  document.getElementById("matcher-results-grid")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-open-dropoff]");
+    if (!btn) return;
+    openDropoffDrawer(btn.getAttribute("data-open-dropoff"));
+  });
+  document.getElementById("close-dropoff-drawer")?.addEventListener("click", closeDropoffDrawer);
+  document.getElementById("dropoff-drawer-backdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "dropoff-drawer-backdrop") closeDropoffDrawer();
+  });
+  document.addEventListener("keydown", (e) => {
+    const bd = document.getElementById("dropoff-drawer-backdrop");
+    if (e.key === "Escape" && bd && !bd.hidden) closeDropoffDrawer();
+  });
+  document.getElementById("btn-copy-dropoff")?.addEventListener("click", () => {
+    if (!activeDropoffSite) return;
+    const summary = `${activeDropoffSite.name} — ${activeDropoffSite.address} | ${activeDropoffSite.hours} | ${activeDropoffSite.driving}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).catch(() => {});
+    }
+    document.getElementById("dropoff-copy-status").textContent = "Copied directions & hours!";
+  });
+  renderDropoffMatcher();
+
+  // Persistent WCAG 2.1 AA Toolbar
+  document.querySelectorAll("[data-a11y-font]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.documentElement.setAttribute("data-a11y-font", btn.dataset.a11yFont);
+      document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+  function wireRcToggle(id, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", () => {
+      const on = document.documentElement.classList.toggle(cls);
+      el.setAttribute("aria-pressed", String(on));
+    });
+  }
+  wireRcToggle("a11y-contrast", "a11y-high-contrast");
+  wireRcToggle("a11y-focus", "a11y-enhanced-focus");
+  wireRcToggle("a11y-motion", "a11y-reduce-motion");
+  document.getElementById("a11y-reset")?.addEventListener("click", () => {
+    document.documentElement.removeAttribute("data-a11y-font");
+    document.documentElement.classList.remove("a11y-high-contrast", "a11y-enhanced-focus", "a11y-reduce-motion");
+    document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+      const active = b.dataset.a11yFont === "100";
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    ["a11y-contrast", "a11y-focus", "a11y-motion"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("aria-pressed", "false");
+    });
+  });
+
 })();
