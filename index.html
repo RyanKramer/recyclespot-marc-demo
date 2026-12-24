@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecycleSpot.org — ReLoop KC Circular Economy Prototype | Mid-America Regional Council</title>
+  <meta name="description" content="Interactive Drupal 10/11 enhancement prototype for RecycleSpot.org (MARC SWMD) — expanding material search to Repair, Borrow, Share, and Rent across the 9-county Kansas City metro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Prototype Banner -->
+  <div class="proto-bar" role="region" aria-label="Prototype notice">
+    <div class="container proto-bar-inner">
+      <div>
+        <strong>Interactive Prototype by <a href="https://dynamicduo.io" target="_blank" rel="noopener">DynamicDuo LLC</a></strong>
+        — Prepared for Mid-America Regional Council (MARC SWMD) • ReLoop KC Enhancements for Drupal 10.6.7+ / Pantheon
+      </div>
+      <div class="proto-bar-actions">
+        <button id="toggleA11yBtn" class="proto-pill-btn" aria-expanded="false" aria-controls="a11yToolbar">
+          ♿ WCAG 2.2 AA Toolbar
+        </button>
+        <button id="openDrupalDrawerBtn" class="proto-pill-btn">
+          ⚙ Drupal / Pantheon Staff Preview <span id="moderationBadge" style="display:none;background:#E09F3E;color:#18241E;padding:0 6px;border-radius:999px;font-weight:800;">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WCAG 2.2 AA Accessibility Toolbar -->
+  <div id="a11yToolbar" class="a11y-toolbar" role="region" aria-label="Accessibility controls">
+    <div class="container a11y-toolbar-inner">
+      <div class="a11y-controls">
+        <strong style="font-size:0.84rem;color:var(--green-dark);">Accessibility:</strong>
+        <button class="a11y-btn active" data-font="normal">Text 100%</button>
+        <button class="a11y-btn" data-font="large">Text 115%</button>
+        <button class="a11y-btn" data-font="xlarge">Text 130%</button>
+        <button class="a11y-btn" id="a11yContrastBtn" aria-pressed="false">High Contrast (AAA)</button>
+        <button class="a11y-btn" id="a11yFocusBtn" aria-pressed="false">Enhanced Focus Rings</button>
+        <button class="a11y-btn" id="a11yMotionBtn" aria-pressed="false">Reduced Motion</button>
+        <button class="a11y-btn" id="a11yResetBtn">Reset</button>
+      </div>
+      <div class="a11y-badge">
+        ✓ WCAG 2.2 AA Verified • Primary Green Contrast 5.6:1 • Body Text 15.4:1 • Full Keyboard Nav
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header with Overhauled Expandable Dropdown Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-nav-view="home" aria-label="RecycleSpot Home">
+        <div class="brand-mark" aria-hidden="true">↻</div>
+        <div>
+          <div class="brand-title">RecycleSpot.org</div>
+          <div class="brand-sub">MARC Solid Waste Management District • ReLoop KC</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <!-- Dropdown 1: Circular Actions (NEW) -->
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-actions">
+            Circular Actions <span class="nav-badge-new">New</span> ▾
+          </button>
+          <div id="menu-actions" class="dropdown-menu mega" role="menu">
+            <button class="dropdown-link" data-jump-action="repair">
+              <strong>🔧 Repair Locally</strong>
+              <span>Repair Cafés, appliance &amp; electronics fixers, tailors, bike co-ops</span>
+            </button>
+            <button class="dropdown-link" data-jump-action="borrow">
+              <strong>🤝 Borrow &amp; Libraries of Things</strong>
+              <span>KC Tool Library, Johnson County &amp; MCPL lending kits</span>
+            </button>
+            <button class="dropdown-link" data-jump-action="share">
+              <strong>♻️ Share &amp; Community Swaps</strong>
+              <span>ScrapsKC, HHW Paint Swap Shops &amp; neighborhood exchanges</span>
+            </button>
+            <button class="dropdown-link" data-jump-action="rent">
+              <strong>📅 Rent Equipment</strong>
+              <span>Lawn mowers, pressure washers, ladders &amp; specialty gear</span>
+            </button>
+            <button class="dropdown-link" data-jump-action="donate">
+              <strong>💚 Donate &amp; Reuse</strong>
+              <span>Habitat ReStore, furniture, clothing &amp; building materials</span>
+            </button>
+            <button class="dropdown-link" data-jump-action="recycle">
+              <strong>🗑️ Recycle &amp; HHW Disposal</strong>
+              <span>Drop-off centers, Ripple Glass, e-waste &amp; MARC HHW facilities</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Link: Material Search -->
+        <div class="nav-item">
+          <button class="nav-trigger" data-nav-view="search">Material Search</button>
+        </div>
+
+        <!-- Dropdown 2: Events & News -->
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-events">
+            Events &amp; News ▾
+          </button>
+          <div id="menu-events" class="dropdown-menu" role="menu">
+            <button class="dropdown-link" data-jump-event-cat="all">
+              <strong>📅 All Upcoming Events &amp; News</strong>
+              <span>Filterable regional calendar &amp; ReLoop KC articles</span>
+            </button>
+            <button class="dropdown-link" data-jump-event-cat="repair-cafes">
+              <strong>🔧 Repair Cafés (Category Page)</strong>
+              <span>Free hands-on community repair clinics</span>
+            </button>
+            <button class="dropdown-link" data-jump-event-cat="hhw-mobile">
+              <strong>⚠️ HHW Mobile Collections</strong>
+              <span>Seasonal paint, battery &amp; chemical drop-off events</span>
+            </button>
+            <button class="dropdown-link" data-jump-event-cat="electronics-drives">
+              <strong>💻 Electronics Recycling Drives</strong>
+              <span>Municipal e-waste &amp; shredding collections</span>
+            </button>
+            <button class="dropdown-link" data-jump-event-cat="composting">
+              <strong>🌱 Composting &amp; Yard Waste</strong>
+              <span>Workshops, mulch giveaways &amp; holiday treecycling</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropdown 3: Recycle Right & Resources -->
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-resources">
+            Recycle Right ▾
+          </button>
+          <div id="menu-resources" class="dropdown-menu" role="menu">
+            <button class="dropdown-link" data-nav-view="resources">
+              <strong>✅ What Goes In My Curbside Bin?</strong>
+              <span>Interactive Yes / No / Special Drop-off guide</span>
+            </button>
+            <button class="dropdown-link" data-nav-view="resources" data-scroll-to="countyServices">
+              <strong>🏛️ 9-County Community Services</strong>
+              <span>MO &amp; KS county HHW eligibility &amp; solid waste contacts</span>
+            </button>
+            <button class="dropdown-link" data-nav-view="resources" data-scroll-to="flyersSection">
+              <strong>📄 Printable Flyers &amp; ReLoop KC Toolkits</strong>
+              <span>Shareable PDFs for residents, schools &amp; municipalities</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-primary btn-sm" data-nav-view="search">Find a Resource</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+    <section id="view-home" class="view-section active" aria-label="Homepage">
+      <div class="hero">
+        <div class="container">
+          <div class="hero-eyebrow">
+            🌱 ReLoop KC Regional Plan for Material Recovery • Serving 9 MO &amp; KS Counties
+          </div>
+          <h1>What do you want to recycle, repair, borrow, or share?</h1>
+          <p class="hero-sub">
+            Kansas City’s trusted 20-year resource—now expanded beyond recycling to help you fix broken goods, borrow tools, share supplies, and rent equipment locally.
+          </p>
+
+          <!-- Action-First Search Card -->
+          <div class="hero-search-card" role="search" aria-label="Circular economy material search">
+            <div class="action-pills-row" id="heroActionPills" role="group" aria-label="Filter by circular action">
+              <button class="action-pill active" data-hero-action="all">All Actions</button>
+              <button class="action-pill" data-hero-action="repair">🔧 Repair</button>
+              <button class="action-pill" data-hero-action="borrow">🤝 Borrow</button>
+              <button class="action-pill" data-hero-action="share">♻️ Share</button>
+              <button class="action-pill" data-hero-action="rent">📅 Rent</button>
+              <button class="action-pill" data-hero-action="donate">💚 Donate</button>
+              <button class="action-pill" data-hero-action="recycle">🗑️ Recycle</button>
+              <button class="action-pill" data-hero-action="dispose">⚠️ HHW / Dispose</button>
+            </div>
+
+            <form id="heroSearchForm" class="search-input-grid" autocomplete="off">
+              <div class="autocomplete-wrap">
+                <label for="heroItemInput" class="skip-link">Search by item or material</label>
+                <input
+                  id="heroItemInput"
+                  class="field-input"
+                  type="text"
+                  placeholder="Try 'power drill', 'laptop', 'bicycle', 'paint', 'sewing machine'..."
+                  aria-autocomplete="list"
+                  aria-controls="heroAutocomplete"
+                />
+                <div id="heroAutocomplete" class="autocomplete-list" role="listbox"></div>
+              </div>
+              <div>
+                <label for="heroZipInput" class="skip-link">Optional Kansas City ZIP Code</label>
+                <input
+                  id="heroZipInput"
+                  class="field-input"
+                  type="text"
+                  maxlength="5"
+                  placeholder="ZIP (e.g. 64105, 66202)"
+                  style="font-family:var(--font-mono);"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary" style="height:52px;padding:0 26px;">
+                Search KC Resources →
+              </button>
+            </form>
+
+            <div class="quick-chips" aria-label="Popular material categories">
+              <span class="quick-chips-label">Popular categories:</span>
+              <div id="heroQuickChips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="stats-strip">
+            <div class="stat-card">
+              <div class="stat-val">14,000+</div>
+              <div class="stat-label">Monthly KC Metro Residents Served</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">9 Counties</div>
+              <div class="stat-label">MO (Jackson, Clay, Platte, Cass, Ray) &amp; KS (Johnson, Wyandotte, Leavenworth, Miami)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">7 Pathways</div>
+              <div class="stat-label">Repair, Borrow, Share, Rent, Donate, Recycle &amp; Safe HHW Disposal</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">20+ Years</div>
+              <div class="stat-label">2023 Philly Award Winner • Drupal 10.6.7+ on Pantheon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Economy Spotlight -->
+      <div class="container section-block">
+        <div class="section-head">
+          <div>
+            <h2>Explore New Circular-Economy Actions</h2>
+            <p>Advancing the ReLoop KC Regional Plan by prioritizing repair, lending, and sharing before recycling or disposal.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" data-nav-view="search">Browse All 24+ KC Locations →</button>
+        </div>
+        <div id="homeActionCards" class="action-grid"></div>
+      </div>
+
+      <!-- Featured Upcoming Events & Latest News -->
+      <div class="container section-block">
+        <div class="two-col-grid">
+          <div>
+            <div class="section-head">
+              <div>
+                <h2>Upcoming Regional Events</h2>
+                <p>Filtered dynamically by Drupal Event Categories (HHW, Repair Cafés, Electronics, Composting).</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-jump-event-cat="all">Full Calendar →</button>
+            </div>
+            <div id="homeEventsList"></div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2>Latest Sustainability News</h2>
+                <p>Categorized ReLoop KC updates &amp; Recycle Right tips.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-jump-event-cat="all">All Articles →</button>
+            </div>
+            <div id="homeNewsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: EXPANDED MATERIAL SEARCH ==================== -->
+    <section id="view-search" class="view-section" aria-label="Material and Resource Search">
+      <div class="explorer-header">
+        <div class="container">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+              <span class="badge" style="background:var(--bg-surface);color:var(--green-dark);border:1px solid var(--border);margin-bottom:8px;">
+                Drupal Taxonomy Search • Action-First Results
+              </span>
+              <h1>KC Circular-Economy Material &amp; Resource Directory</h1>
+              <p style="margin:4px 0 0;color:var(--ink-muted);">
+                Search by item, circular action, county, service type, cost, or KC metro ZIP code.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="viewModeListBtn" class="btn btn-primary btn-sm">☰ List View</button>
+              <button id="viewModeMapBtn" class="btn btn-outline btn-sm">🗺️ KC Metro Map</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container explorer-layout">
+        <!-- Multi-Facet Filter Sidebar -->
+        <aside class="filter-sidebar" aria-label="Search filters">
+          <div class="filter-group">
+            <label class="filter-label" for="dirSearchInput">Item or Keyword</label>
+            <input id="dirSearchInput" class="field-input" style="height:42px;font-size:0.9rem;" type="text" placeholder="e.g. drill, laptop, paint, bike..." />
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="dirZipInput">KC Metro ZIP &amp; Radius</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input id="dirZipInput" class="field-input" style="height:40px;font-size:0.86rem;font-family:var(--font-mono);" maxlength="5" placeholder="ZIP (64105)" />
+              <select id="dirRadiusSelect" class="field-select" style="height:40px;font-size:0.84rem;padding:0 8px;">
+                <option value="999">Any distance</option>
+                <option value="5">Within 5 mi</option>
+                <option value="15">Within 15 mi</option>
+                <option value="30">Within 30 mi</option>
+              </select>
+            </div>
+            <div id="zipStatusMsg" style="font-size:0.75rem;color:var(--teal-river);margin-top:5px;"></div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="dirCountySelect">MARC County (MO &amp; KS)</label>
+            <select id="dirCountySelect" class="field-select" style="height:40px;font-size:0.86rem;padding:0 10px;">
+              <option value="all">All 9 MARC Counties</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Service Type (Existing Filter)</span>
+            <div class="check-list">
+              <label class="check-row"><input type="checkbox" class="service-filter" value="Residential" /> Residential</label>
+              <label class="check-row"><input type="checkbox" class="service-filter" value="Business" /> Business</label>
+              <label class="check-row"><input type="checkbox" class="service-filter" value="Pickup Available" /> Pickup Available</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="dirCostSelect">Cost / Fee</label>
+            <select id="dirCostSelect" class="field-select" style="height:40px;font-size:0.86rem;padding:0 10px;">
+              <option value="all">All Cost Levels</option>
+              <option value="Free">Free</option>
+              <option value="Low-Cost">Low-Cost / Sliding Scale</option>
+              <option value="Paid / Rental">Paid / Rental</option>
+            </select>
+          </div>
+
+          <button id="clearFiltersBtn" class="btn btn-outline btn-sm" style="width:100%;">Reset All Filters</button>
+        </aside>
+
+        <!-- Results Column -->
+        <div>
+          <div id="dirActionTabs" class="action-tabs" role="tablist" aria-label="Filter results by action"></div>
+
+          <div class="results-toolbar">
+            <div id="resultsCount" style="font-weight:700;color:var(--green-dark);font-size:0.95rem;"></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label for="dirSortSelect" style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);">Sort by:</label>
+              <select id="dirSortSelect" class="field-select" style="height:36px;width:auto;font-size:0.84rem;padding:0 10px;">
+                <option value="action">Action Priority (Repair → Borrow → Recycle)</option>
+                <option value="distance">Nearest Distance (ZIP)</option>
+                <option value="name">Alphabetical (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Interactive KC Metro SVG Map -->
+          <div id="kcMapPanel" class="map-panel" aria-label="Interactive Kansas City Metro Resource Map">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <strong style="color:var(--green-dark);font-size:0.92rem;">Kansas City 9-County Interactive Map (Click any pin for details)</strong>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">MO / KS State Line shown • Optional Leaflet/OSM production upgrade itemized separately</span>
+            </div>
+            <svg id="kcMapSvg" class="kc-map-svg" viewBox="0 0 800 440" role="img" aria-label="Map of filtered Kansas City circular economy resources"></svg>
+          </div>
+
+          <!-- List View -->
+          <div id="resourceResults" class="resource-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EVENTS & NEWS HUB ==================== -->
+    <section id="view-events" class="view-section" aria-label="Categorized Events and Sustainability News">
+      <div class="explorer-header">
+        <div class="container">
+          <span class="badge" style="background:var(--bg-surface);color:var(--green-dark);border:1px solid var(--border);margin-bottom:8px;">
+            Drupal Taxonomy Categories • Landing Pages &amp; Filtered Views
+          </span>
+          <h1>Events Calendar &amp; Sustainability News Hub</h1>
+          <p style="margin:4px 0 0;color:var(--ink-muted);">
+            Filter by event or news category, open dedicated Category Landing Pages, or export any event to your calendar (.ics).
+          </p>
+        </div>
+      </div>
+
+      <div class="container section-block" style="padding-top:24px;">
+        <!-- Dedicated Category Landing Banner (shown when a specific category is selected) -->
+        <div id="eventCategoryBanner" class="category-banner" style="display:none;">
+          <div>
+            <div style="font-size:0.76rem;color:#F8C97A;font-weight:700;margin-bottom:4px;" id="catBreadcrumb"></div>
+            <h2 id="catBannerTitle" style="margin:0;color:#FFFFFF;"></h2>
+            <p id="catBannerDesc"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="code-chip" id="catDrupalPath" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);"></span>
+            <button class="btn btn-sm" style="background:#FFFFFF;color:var(--green-dark);" data-jump-event-cat="all">← All Categories</button>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="eventCatPills" class="action-tabs" style="margin-bottom:22px;"></div>
+
+        <div class="two-col-grid">
+          <div>
+            <h2 style="font-size:1.3rem;margin-bottom:12px;">Upcoming Events</h2>
+            <div id="eventsHubList"></div>
+
+            <!-- Filtered Event Embed Preview -->
+            <div style="background:var(--bg-sage);border:1px dashed var(--green-primary);border-radius:var(--radius-md);padding:16px;margin-top:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="color:var(--green-dark);font-size:0.9rem;">🧩 Drupal Views Embed Preview (Filtered Events Block)</strong>
+                <span class="code-chip" id="viewsEmbedCode">[views:events_by_category:all]</span>
+              </div>
+              <p style="margin:0;font-size:0.83rem;color:var(--ink-muted);">
+                MARC editors can embed this exact filtered event list onto any topic page (e.g., placing only <em>Repair Cafés</em> on the Repair landing page or <em>HHW Mobile Collections</em> on the Hazardous Waste page) with zero custom code.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <h2 style="font-size:1.3rem;margin:0;">Sustainability News &amp; Blog</h2>
+              <select id="newsCatSelect" class="field-select" style="height:36px;width:auto;font-size:0.84rem;padding:0 10px;">
+                <option value="all">All News Categories</option>
+              </select>
+            </div>
+            <div id="newsHubList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RECYCLE RIGHT & COMMUNITY SERVICES ==================== -->
+    <section id="view-resources" class="view-section" aria-label="Recycle Right and Community Services">
+      <div class="explorer-header">
+        <div class="container">
+          <h1>Recycle Right, Curbside Guide &amp; 9-County Services</h1>
+          <p style="margin:4px 0 0;color:var(--ink-muted);">
+            Quick access to curbside rules, municipal HHW contacts, and downloadable MARC SWMD outreach flyers.
+          </p>
+        </div>
+      </div>
+
+      <div class="container section-block" style="padding-top:28px;">
+        <div class="section-head">
+          <div>
+            <h2>What Can Go In My Curbside Recycling Bin?</h2>
+            <p>Quick check for Kansas City metro residential single-stream recycling.</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="a11y-btn active" data-curb-filter="all">All</button>
+            <button class="a11y-btn" data-curb-filter="yes">✅ Curbside Yes</button>
+            <button class="a11y-btn" data-curb-filter="dropoff">📍 Special Drop-Off</button>
+            <button class="a11y-btn" data-curb-filter="no">🚫 Keep Out</button>
+          </div>
+        </div>
+        <div id="curbsideGrid" class="curbside-grid"></div>
+
+        <div id="countyServices" class="section-block">
+          <div class="section-head">
+            <div>
+              <h2>9-County MARC Community Services &amp; HHW Contacts</h2>
+              <p>Select any county to filter the Material &amp; Resource Directory directly to local drop-off, repair, and lending sites.</p>
+            </div>
+          </div>
+          <div id="countyGrid" class="county-grid"></div>
+        </div>
+
+        <div id="flyersSection" class="section-block">
+          <div class="section-head">
+            <div>
+              <h2>Printable Flyers &amp; ReLoop KC Toolkits</h2>
+              <p>Accessible PDFs and outreach kits managed directly in Drupal Media Library.</p>
+            </div>
+          </div>
+          <div class="county-grid">
+            <div class="county-card">
+              <span class="badge" style="background:var(--bg-sage);color:var(--green-dark);margin-bottom:8px;">PDF • Accessible</span>
+              <h3>ReLoop KC Circular Action Guide</h3>
+              <p style="font-size:0.84rem;color:var(--ink-muted);">One-page homeowner guide to Repair Cafés, tool libraries, and regional reuse hubs.</p>
+              <button class="btn btn-outline btn-sm" onclick="window.showToast('Previewing accessible ReLoop KC Guide (Drupal Media asset)')">Preview Flyer</button>
+            </div>
+            <div class="county-card">
+              <span class="badge" style="background:var(--bg-sage);color:var(--green-dark);margin-bottom:8px;">PDF • Bilingual EN/ES</span>
+              <h3>Curbside Recycle Right Poster</h3>
+              <p style="font-size:0.84rem;color:var(--ink-muted);">Updated 2026–2027 visual poster including paper cups &amp; cartons acceptance.</p>
+              <button class="btn btn-outline btn-sm" onclick="window.showToast('Previewing Curbside Recycle Right Poster (Drupal Media asset)')">Preview Flyer</button>
+            </div>
+            <div class="county-card">
+              <span class="badge" style="background:var(--bg-sage);color:var(--green-dark);margin-bottom:8px;">PDF • Seasonal</span>
+              <h3>HHW Safe Disposal &amp; Swap Shop Flyer</h3>
+              <p style="font-size:0.84rem;color:var(--ink-muted);">Eligibility checklist for MARC Regional HHW facilities and mobile collection events.</p>
+              <button class="btn btn-outline btn-sm" onclick="window.showToast('Previewing HHW Safe Disposal Flyer (Drupal Media asset)')">Preview Flyer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>RecycleSpot.org • MARC SWMD</h4>
+          <p>
+            Public education platform of the Mid-America Regional Council Solid Waste Management District, serving 9 Missouri and Kansas counties across Greater Kansas City.
+          </p>
+          <p style="font-size:0.78rem;color:#9DC4AD;">
+            Interactive Enhancement Prototype prepared by <a href="https://dynamicduo.io" target="_blank" rel="noopener">DynamicDuo LLC</a> for the 2026–2027 RecycleSpot.org Enhancements RFP.
+          </p>
+        </div>
+        <div>
+          <h4>Circular Actions</h4>
+          <ul>
+            <li><a href="#search" data-jump-action="repair">Repair Locally</a></li>
+            <li><a href="#search" data-jump-action="borrow">Borrow &amp; Tool Libraries</a></li>
+            <li><a href="#search" data-jump-action="share">Share &amp; Swap Hubs</a></li>
+            <li><a href="#search" data-jump-action="rent">Rent Equipment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Events &amp; Guidance</h4>
+          <ul>
+            <li><a href="#events" data-jump-event-cat="repair-cafes">Repair Cafés</a></li>
+            <li><a href="#events" data-jump-event-cat="hhw-mobile">HHW Mobile Collections</a></li>
+            <li><a href="#resources" data-nav-view="resources">Curbside Bin Guide</a></li>
+            <li><a href="#resources" data-nav-view="resources">9-County Contacts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Technical Architecture</h4>
+          <ul>
+            <li>Drupal 10.6.7+ / PHP 8.3</li>
+            <li>Hosted on Pantheon (Dev→Test→Live)</li>
+            <li>WCAG 2.2 AA Accessible UI</li>
+            <li><a href="#" id="footerOpenDrawer">Open Staff Drupal Preview →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Mid-America Regional Council (Prototype Demo — Not Official Live Site)</span>
+        <span>Built by <a href="https://dynamicduo.io" target="_blank" rel="noopener">DynamicDuo LLC</a> • Zero CMS Migration • 100% MARC Data Ownership</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== RESOURCE DETAIL MODAL ==================== -->
+  <div id="resourceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div id="modalBadges" class="resource-badges"></div>
+          <h2 id="modalTitle" style="color:var(--green-dark);margin:0;"></h2>
+          <div id="modalAddress" style="font-size:0.88rem;color:var(--ink-muted);margin-top:4px;"></div>
+        </div>
+        <button id="closeResourceModal" class="btn btn-outline btn-sm" aria-label="Close modal">✕ Close</button>
+      </div>
+
+      <p id="modalSummary" style="margin:14px 0;"></p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg-paper);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:0.86rem;">
+        <div><strong>Hours:</strong><br /><span id="modalHours"></span></div>
+        <div><strong>Cost / Fees:</strong><br /><span id="modalCost"></span></div>
+        <div><strong>Phone:</strong><br /><span id="modalPhone"></span></div>
+        <div><strong>Drupal Node &amp; County:</strong><br /><span id="modalDrupal"></span></div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <strong style="font-size:0.86rem;color:var(--green-dark);">Accepted Items (Drupal Taxonomy Terms):</strong>
+        <div id="modalItems" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
+      </div>
+
+      <!-- Suggest a Correction Form -->
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+        <button id="toggleCorrectionBtn" class="btn btn-outline btn-sm">✏️ Suggest a Correction or Update Hours</button>
+        <form id="correctionForm" style="display:none;margin-top:12px;background:var(--bg-paper);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+          <div class="form-field">
+            <label for="corrType">What needs updating?</label>
+            <select id="corrType">
+              <option>Hours of Operation</option>
+              <option>Accepted Items / Actions</option>
+              <option>Phone / Website Link</option>
+              <option>Location Closed or Moved</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="corrNote">Details for MARC Staff</label>
+            <textarea id="corrNote" rows="2" required placeholder="e.g. Saturday hours are now 9 AM – 2 PM..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm">Submit to MARC Moderation Queue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRUPAL / PANTHEON STAFF PREVIEW DRAWER ==================== -->
+  <div id="drupalDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:#F8C97A;font-weight:700;">
+            Drupal 10.6.7+ / Pantheon CMS Preview
+          </div>
+          <h3 id="drawerTitle" style="margin:2px 0 0;color:#FFFFFF;">MARC Staff Editorial Workspace</h3>
+        </div>
+        <button id="closeDrupalDrawer" class="proto-pill-btn" aria-label="Close staff preview">✕ Close</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button class="drawer-tab active" data-drawer-tab="taxonomy">Taxonomy &amp; Add Location</button>
+        <button class="drawer-tab" data-drawer-tab="categories">Event / News Views</button>
+        <button class="drawer-tab" data-drawer-tab="pantheon">Pantheon &amp; Queue</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Tab 1: Taxonomy & Live Add Location -->
+        <div id="drawer-tab-taxonomy" class="drawer-pane">
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0;">
+            Zero CMS migration. Existing RecycleSpot location nodes and Drupal Taxonomy terms stay intact while adding a clean <strong>Action Type</strong> vocabulary (<span class="code-chip">repair</span>, <span class="code-chip">borrow</span>, <span class="code-chip">share</span>, <span class="code-chip">rent</span>).
+          </p>
+
+          <div style="background:var(--bg-sage);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:16px;">
+            <strong style="font-size:0.86rem;color:var(--green-dark);">Try It Live: Publish a New Resource Node</strong>
+            <p style="font-size:0.78rem;color:var(--ink-muted);margin:4px 0 10px;">
+              Add a test Repair, Borrow, or Share location below—it immediately appears in the public directory &amp; KC map.
+            </p>
+            <form id="addDrupalNodeForm">
+              <div class="form-field">
+                <label for="newLocName">Location Title</label>
+                <input id="newLocName" required placeholder="e.g. Shawnee Tool & Bike Co-op" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="form-field">
+                  <label for="newLocAction">Primary Action Taxonomy</label>
+                  <select id="newLocAction">
+                    <option value="repair">Repair</option>
+                    <option value="borrow">Borrow</option>
+                    <option value="share">Share</option>
+                    <option value="rent">Rent</option>
+                    <option value="recycle">Recycle</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="newLocCounty">MARC County</label>
+                  <select id="newLocCounty">
+                    <option value="Jackson, MO">Jackson, MO</option>
+                    <option value="Johnson, KS">Johnson, KS</option>
+                    <option value="Clay, MO">Clay, MO</option>
+                    <option value="Wyandotte, KS">Wyandotte, KS</option>
+                    <option value="Platte, MO">Platte, MO</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="newLocItem">Accepted Material Term</label>
+                <input id="newLocItem" required value="Power Drills & Hand Tools" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Publish Drupal Node Live</button>
+            </form>
+          </div>
+
+          <strong style="font-size:0.84rem;color:var(--green-dark);">Active Drupal Taxonomy Vocabularies:</strong>
+          <ul style="font-size:0.82rem;color:var(--ink-muted);padding-left:18px;margin-top:6px;">
+            <li><span class="code-chip">circular_action</span> — 7 terms (Repair, Borrow, Share, Rent, Donate, Recycle, Dispose/HHW)</li>
+            <li><span class="code-chip">material_item</span> — 24+ searchable terms mapped to multi-action references</li>
+            <li><span class="code-chip">service_audience</span> — Residential, Business, Pickup Available (preserved)</li>
+          </ul>
+        </div>
+
+        <!-- Tab 2: Event & News Categories -->
+        <div id="drawer-tab-categories" class="drawer-pane" style="display:none;">
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0;">
+            Events and News/Blog content types use shared Drupal taxonomy vocabularies with automatic Pathauto landing pages and reusable Views blocks.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);">
+              <strong>Event Category Landing Pages</strong>
+              <div style="font-size:0.8rem;color:var(--ink-muted);margin:4px 0;">Auto-generated clean URLs:</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="code-chip">/events/repair-cafes</span>
+                <span class="code-chip">/events/hhw-mobile</span>
+                <span class="code-chip">/events/electronics-drives</span>
+                <span class="code-chip">/events/composting</span>
+              </div>
+            </div>
+            <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);">
+              <strong>Filtered Event Content Embeds</strong>
+              <p style="font-size:0.8rem;color:var(--ink-muted);margin:4px 0 0;">
+                Editors pick any Event Category from a Paragraph / Layout Builder dropdown to display only matching upcoming events on any landing page.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Pantheon & Moderation Queue -->
+        <div id="drawer-tab-pantheon" class="drawer-pane" style="display:none;">
+          <div style="background:var(--bg-paper);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;font-size:0.82rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <strong>Pantheon Environment</strong>
+              <span class="badge" style="background:#E6F4EC;color:#144B2D;">● Healthy</span>
+            </div>
+            <div>Stack: <span class="code-chip">Drupal 10.6.7+</span> <span class="code-chip">PHP 8.3</span></div>
+            <div style="margin-top:4px;">Pipeline: <span class="code-chip">Multidev → Dev → Test → Live</span></div>
+            <div style="margin-top:4px;">Automated Axe-core WCAG 2.2 AA Gate: <strong>0 Violations</strong></div>
+          </div>
+
+          <strong style="font-size:0.86rem;color:var(--green-dark);">Community Correction Queue (<span id="queueCountLabel">0</span>)</strong>
+          <div id="moderationQueueList" style="margin-top:8px;font-size:0.82rem;color:var(--ink-muted);">
+            No pending resident corrections yet. Open any location card and click "Suggest a Correction" to see it arrive here live!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
