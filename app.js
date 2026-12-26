@@ -652,6 +652,33 @@
 
     initHomepage();
 
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mainNavEl = document.getElementById("main-nav");
+    function setMobileMenu(open) {
+      if (!mobileMenuBtn || !mainNavEl) return;
+      mainNavEl.classList.toggle("is-open", open);
+      mobileMenuBtn.classList.toggle("is-open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      const lbl = mobileMenuBtn.querySelector(".mobile-menu-label");
+      if (lbl) lbl.textContent = open ? "Close" : "Menu";
+      if (!open) closeAllDropdowns();
+    }
+    if (mobileMenuBtn && mainNavEl) {
+      mobileMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMobileMenu(!mainNavEl.classList.contains("is-open"));
+      });
+      mainNavEl.addEventListener("click", (e) => {
+        if (e.target.closest("[data-dropdown]")) return;
+        if (e.target.closest("button, a")) setMobileMenu(false);
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 720 && mainNavEl.classList.contains("is-open")) setMobileMenu(false);
+      });
+    }
+
     // Dropdown menu toggle
     document.querySelectorAll("[data-dropdown]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
@@ -670,6 +697,10 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (mainNavEl && mainNavEl.classList.contains("is-open")) {
+          setMobileMenu(false);
+          mobileMenuBtn.focus();
+        }
         closeAllDropdowns();
         document.getElementById("resourceModal").classList.remove("open");
         document.getElementById("drupalDrawer").classList.remove("open");

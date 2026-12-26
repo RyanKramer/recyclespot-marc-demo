@@ -53,7 +53,7 @@
   <!-- Site Header with Overhauled Expandable Dropdown Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" data-nav-view="home" aria-label="RecycleSpot Home">
+      <a class="brand" href="#home" data-nav-view="home">
         <div class="brand-mark" aria-hidden="true">↻</div>
         <div>
           <div class="brand-title">RecycleSpot.org</div>
@@ -61,13 +61,13 @@
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
         <!-- Dropdown 1: Circular Actions (NEW) -->
         <div class="nav-item">
           <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-actions">
             Circular Actions <span class="nav-badge-new">New</span> ▾
           </button>
-          <div id="menu-actions" class="dropdown-menu mega" role="menu">
+          <div id="menu-actions" class="dropdown-menu mega">
             <button class="dropdown-link" data-jump-action="repair">
               <strong>🔧 Repair Locally</strong>
               <span>Repair Cafés, appliance &amp; electronics fixers, tailors, bike co-ops</span>
@@ -105,7 +105,7 @@
           <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-events">
             Events &amp; News ▾
           </button>
-          <div id="menu-events" class="dropdown-menu" role="menu">
+          <div id="menu-events" class="dropdown-menu">
             <button class="dropdown-link" data-jump-event-cat="all">
               <strong>📅 All Upcoming Events &amp; News</strong>
               <span>Filterable regional calendar &amp; ReLoop KC articles</span>
@@ -134,7 +134,7 @@
           <button class="nav-trigger" aria-expanded="false" data-dropdown="menu-resources">
             Recycle Right ▾
           </button>
-          <div id="menu-resources" class="dropdown-menu" role="menu">
+          <div id="menu-resources" class="dropdown-menu">
             <button class="dropdown-link" data-nav-view="resources">
               <strong>✅ What Goes In My Curbside Bin?</strong>
               <span>Interactive Yes / No / Special Drop-off guide</span>
@@ -153,6 +153,10 @@
 
       <div class="header-cta">
         <button class="btn btn-primary btn-sm" data-nav-view="search">Find a Resource</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+          <span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="mobile-menu-label">Menu</span>
+        </button>
       </div>
     </div>
   </header>
@@ -364,7 +368,7 @@
             <label class="filter-label" for="dirZipInput">KC Metro ZIP &amp; Radius</label>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <input id="dirZipInput" class="field-input" style="height:40px;font-size:0.86rem;font-family:var(--font-mono);" maxlength="5" placeholder="ZIP (64105)" />
-              <select id="dirRadiusSelect" class="field-select" style="height:40px;font-size:0.84rem;padding:0 8px;">
+              <select id="dirRadiusSelect" class="field-select" aria-label="Search radius" style="height:40px;font-size:0.84rem;padding:0 8px;">
                 <option value="999">Any distance</option>
                 <option value="5">Within 5 mi</option>
                 <option value="15">Within 15 mi</option>
@@ -405,7 +409,7 @@
 
         <!-- Results Column -->
         <div>
-          <div id="dirActionTabs" class="action-tabs" role="tablist" aria-label="Filter results by action"></div>
+          <div id="dirActionTabs" class="action-tabs" role="group" aria-label="Filter results by action"></div>
 
           <div class="results-toolbar">
             <div id="resultsCount" style="font-weight:700;color:var(--green-dark);font-size:0.95rem;"></div>
